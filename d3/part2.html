@@ -46,7 +46,7 @@
         */
 
        async function drawHeatmap() {
-        // monthly_activity.csv is a CSV file with 3 columns: month, year
+        // CNTRLSHIFTJ FOR SIDEBAR monthly_activity.csv is a CSV file with 3 columns month, year
 
         const data = await d3.csv("monthly_activity.csv", d3.autoType);
         console.log(data);
@@ -58,14 +58,33 @@
             .attr("height", 365)
             .style("border", "1px solid red");
 
+
+        // padding for axes
+        const margin = { top: 50, left: 55 };
+        const width = 650;
+        const height = 260;
+
+        // 1-12 and years 5
+        const x = d3.scaleBand()
+            .domain(d3.range(1, 13))
+            .range([margin.left, margin.left + width]);
+
+        const y = d3.scaleBand()
+            .domain([2020, 2021, 2022, 2023, 2024])
+            .range([margin.top, margin.top + height]);
+
+        // test the scales
+        console.log(x(1), y(2020), x.bandwidth(), y.bandwidth());
+
+
+        
         // jan 2020 block
         svg.append("rect")
-            .attr("x", 55)
-            .attr("y", 50)
-            .attr("width", 54)
-            .attr("height", 52)
+            .attr("x", x(1))
+            .attr("y", y(2020))
+            .attr("width", x.bandwidth())
+            .attr("height", y.bandwidth())
             .attr("fill", "gold");
-       }
 
        drawHeatmap();
       </script>
