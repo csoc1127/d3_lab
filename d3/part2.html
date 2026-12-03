@@ -49,9 +49,24 @@
         // CNTRLSHIFTJ FOR SIDEBAR monthly_activity.csv is a CSV file with 3 columns month, year
 
         const data = await d3.csv("monthly_activity.csv", d3.autoType);
-        console.log(data);
+        console.log(data)
+                const monthNames = ["Jan","Feb","Mar","Apr","May","Jun", "Jul","Aug","Sep",
+                "Oct","Nov","Dec"];
 
         // border?
+
+        /*
+        
+        Step 3: Re-create the chart:
+          - Create an SVG element inside div#part2
+          - Use a data join against the data loaded in step 2 to create the chart elements.
+          - Add axes & labels as needed.
+
+          Tip: https://d3-graph-gallery.com/graph/custom_legend.html might be helpful for considering how to build a legend.
+        */
+
+
+        // Add your heatmap drawing code here
         const svg = d3.select("#part2")
             .append("svg")
             .attr("width", 835)
@@ -68,39 +83,55 @@
         const x = d3.scaleBand()
             .domain(d3.range(1, 13))
             .range([margin.left, margin.left + width]);
+// Y SCALE ADD THE COLOR IN
 
         const y = d3.scaleBand()
             .domain([2020, 2021, 2022, 2023, 2024])
             .range([margin.top, margin.top + height]);
+                      // sqrt color scale like altair
+          const color = d3.scaleSequentialSqrt()
+            .domain(d3.extent(data, d => d.checklists))
+            .interpolator(d3.interpolateRgbBasis([
+              "#FFF5DD", "#F2BD20", "#CF6C2B", "#7A2137"
+            ])); // nov 3 scales and interpolation notes, used claude to help identify colors in og svg and worked out interpolator syntax for the pallete
 
+
+
+          // test
+          console.log(d3.extent(data, d => d.checklists), color(12404));
+
+          
         // test the scales
         console.log(x(1), y(2020), x.bandwidth(), y.bandwidth());
 
 
         
-        // jan 2020 block
-        svg.append("rect")
-            .attr("x", x(1))
-            .attr("y", y(2020))
+          // one rect per row of data
+          svg.selectAll("rect.cell")
+            .data(data, d => `${d.year}-${d.month}`)
+            .join("rect")
+            .attr("class", "cell")
+            .attr("x", d => x(d.month))
+            .attr("y", d => y(d.year))
+            
             .attr("width", x.bandwidth())
             .attr("height", y.bandwidth())
-            .attr("fill", "gold");
+            .attr("fill", d => color(d.checklists)) //had gold but trying to work pallets
+            .attr("stroke", "white")
+            .attr("stroke-width", 2);
+            
+                      // month axis along the bottom of the grid
+          svg.append("g")
+            .attr("transform", `translate(0, ${margin.top + height})`)
+            .call(d3.axisBottom(x)
+              .tickFormat(m => monthNames[m - 1]));
+
+          // year axis along the left side of the grid
+          svg.append("g")
+            .attr("transform", `translate(${margin.left}, 0)`)
+            .call(d3.axisLeft(y));}
 
        drawHeatmap();
-      </script>
-        /*
-        
-        Step 3: Re-create the chart:
-          - Create an SVG element inside div#part2
-          - Use a data join against the data loaded in step 2 to create the chart elements.
-          - Add axes & labels as needed.
-
-          Tip: https://d3-graph-gallery.com/graph/custom_legend.html might be helpful for considering how to build a legend.
-        */
-
-
-        // Add your heatmap drawing code here
-
       </script>
     </section>
   </body>
