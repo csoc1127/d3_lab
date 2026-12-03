@@ -47,10 +47,19 @@
 
         // Step 1: Create a Linear Scale function to map population to SVG units
         // See https://d3js.org/d3-scale/linear#_linear
+          const xScale = d3.scaleLinear()
+          .domain([0, 10000000])
+          .range([0, 200]);
 
         // note: for-of is akin to a Python for-in loop
-        for (let city of cities) {
+        for (let [i, city] of cities.entries()) {
           // Step 2: append a rect & text element for each one
+          div10.append("rect")
+            .attr("x", 0)
+            .attr("y", i * 20)
+            .attr("width", xScale(city.population))
+            .attr("height", 15)
+            .attr("fill", "pink");
         }
       </script>
     </section>
@@ -88,7 +97,22 @@
           .attr("viewBox", "0 0 200 100");
 
         // WRITE SOLUTION TO 1.1 BELOW
-        d3.selectAll("rect");
+        d3.selectAll("rect")
+        .data(cities)
+        .join("rect")
+        .attr("x", 0)
+        .attr("y", (d, i) => i * 20)
+        .attr("width", d => xScale(d.population))
+        .attr("height", 15)
+        .attr("fill", "pink");  
+      div11.selectAll("text")
+        .data(cities)
+        .join("text")
+        .attr("x", 0)
+        .attr("y", (d, i) => i * 20 + 10)
+        .text(d => d.city)
+        .attr("fill", "white")
+        .attr("font-size", "6px");
       </script>
     </section>
 
