@@ -116,7 +116,12 @@
             
             .attr("width", x.bandwidth())
             .attr("height", y.bandwidth())
-            .attr("fill", d => color(d.checklists)) //had gold but trying to work pallets
+            .attr("fill", "#FFF5DD")                       // start pale
+            // ADDING A GFD TRANSITION BABBYYY FADING!!
+            .transition()
+            .delay(d => ((d.month - 1) + (d.year - 2020)) * 80)   // further from top-left = later
+            .duration(1600)
+            .attr("fill", d => color(d.checklists))      // fade to real color
             .attr("stroke", "white")
             .attr("stroke-width", 2);
             
@@ -126,10 +131,31 @@
             .call(d3.axisBottom(x)
               .tickFormat(m => monthNames[m - 1]));
 
-          // year axis along the left side of the grid
+          // year axis left side of the grid
           svg.append("g")
             .attr("transform", `translate(${margin.left}, 0)`)
-            .call(d3.axisLeft(y));}
+            .call(d3.axisLeft(y));
+
+
+
+                    // title subtitle
+          svg.append("text")
+            .attr("x", margin.left + width / 2)
+            .attr("y", 18)
+            .attr("text-anchor", "middle")
+            .attr("font-weight", "bold")
+            .text("Chicago's birdwatching reports peak in May");
+
+          svg.append("text")
+            .attr("x", margin.left + width / 2)
+            .attr("y", 34)
+            .attr("text-anchor", "middle")
+            .attr("font-size", 12)
+            .text("Monthly checklists, 2020–2024"); 
+            // fix the symbol dash thing
+          
+          
+          }
 
        drawHeatmap();
       </script>
