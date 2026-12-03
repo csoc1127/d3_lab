@@ -33,7 +33,7 @@
       </ol>
 
       <!-- Step 1: add reference image -->
-      <img src="your-chart-here.png" />
+      <img src="monthly_heatmap.svg" />
 
       <div id="part2"></div>
 
@@ -45,7 +45,32 @@
         https://d3js.org/d3-fetch to load from a file added to this repo.
         */
 
+       async function drawHeatmap() {
+        // monthly_activity.csv is a CSV file with 3 columns: month, year
+
+        const data = await d3.csv("monthly_activity.csv", d3.autoType);
+        console.log(data);
+
+        // border?
+        const svg = d3.select("#part2")
+            .append("svg")
+            .attr("width", 835)
+            .attr("height", 365)
+            .style("border", "1px solid red");
+
+        // jan 2020 block
+        svg.append("rect")
+            .attr("x", 55)
+            .attr("y", 50)
+            .attr("width", 54)
+            .attr("height", 52)
+            .attr("fill", "gold");
+       }
+
+       drawHeatmap();
+      </script>
         /*
+        
         Step 3: Re-create the chart:
           - Create an SVG element inside div#part2
           - Use a data join against the data loaded in step 2 to create the chart elements.
@@ -53,6 +78,10 @@
 
           Tip: https://d3-graph-gallery.com/graph/custom_legend.html might be helpful for considering how to build a legend.
         */
+
+
+        // Add your heatmap drawing code here
+
       </script>
     </section>
   </body>
