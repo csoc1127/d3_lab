@@ -97,7 +97,7 @@
           .attr("viewBox", "0 0 200 100");
 
         // WRITE SOLUTION TO 1.1 BELOW
-        d3.selectAll("rect")
+        div11.selectAll("rect")
         .data(cities)
         .join("rect")
         .attr("x", 0)
@@ -111,7 +111,7 @@
         .attr("x", 0)
         .attr("y", (d, i) => i * 20 + 10)
         .text(d => d.city)
-        .attr("fill", "white")
+        .attr("fill", "black")
         .attr("font-size", "6px");
       </script>
     </section>
@@ -137,6 +137,22 @@
 
         // WRITE SOLUTION TO 1.2 BELOW
         // (you can copy/paste 1.1 to start this one)
+                div11.selectAll("rect")
+        .data(cities)
+        .join("rect")
+        .attr("x", 0)
+        .attr("y", (d, i) => i * 20)
+        .attr("width", d => xScale(d.population))
+        .attr("height", 15)
+        .attr("fill", "pink");  
+      div11.selectAll("text")
+        .data(cities)
+        .join("text")
+        .attr("x", 0)
+        .attr("y", (d, i) => i * 20 + 10)
+        .text(d => d.city)
+        .attr("fill", "black")
+        .attr("font-size", "6px");
       </script>
     </section>
 
