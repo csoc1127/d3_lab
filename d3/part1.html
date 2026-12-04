@@ -60,6 +60,13 @@
             .attr("width", xScale(city.population))
             .attr("height", 15)
             .attr("fill", "pink");
+                     div10.append("text")
+            .attr("x", 2)
+            .attr("y", i * 20 + 10)
+            .attr("fill", "black")
+            .attr("font-size", "6px")
+            .text(city.city);
+            
         }
       </script>
     </section>
